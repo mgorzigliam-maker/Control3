@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Control de Lectura — Quiz</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <main class="container">
+    <h1>Control de Lectura — Quiz</h1>
+    <p class="muted">Sube este proyecto a GitHub y ábrelo con GitHub Pages. Selecciona el tipo de preguntas, elige cuántas y ¡a jugar!</p>
+
+    <section class="panel" id="setup">
+      <div class="row">
+        <label for="mode">Tipo de preguntas</label>
+        <select id="mode">
+          <option value="mixed">Mixto (VF + OM)</option>
+          <option value="tf">Verdadero/Falso</option>
+          <option value="mc">Opción múltiple</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="count">Cantidad de preguntas</label>
+        <input id="count" type="number" min="1" max="50" value="10"/>
+      </div>
+      <button id="startBtn">Comenzar</button>
+    </section>
+
+    <section class="panel hidden" id="quiz">
+      <div class="quiz-header">
+        <div id="progress"></div>
+        <div id="source" class="muted"></div>
+      </div>
+      <h2 id="qtext"></h2>
+      <div id="options" class="options"></div>
+      <div class="actions">
+        <button id="prevBtn" class="secondary">Anterior</button>
+        <button id="nextBtn">Siguiente</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="results">
+      <h2>Resultado</h2>
+      <p id="scoreLine"></p>
+      <details>
+        <summary>Ver correcciones</summary>
+        <ol id="reviewList"></ol>
+      </details>
+      <div class="actions">
+        <button id="restartBtn">Volver a empezar</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tu banco de preguntas -->
+  <script src="control3_questions.js"></script>
+  <!-- Lógica del quiz -->
+  <script src="app.js"></script>
+</body>
+</html>
